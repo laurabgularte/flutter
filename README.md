@@ -1,5 +1,5 @@
-# Formação Flutter Specialist - DIO (Digital Innovation One)
+# Flutter 101
 
-Todas atividades e projetos referentes a formação ficarão armazenados nesse repositório.
+Todas atividades e projetos referentes ao meu aprendizado em flutter ficarão armazenados nesse repositório.
 
 

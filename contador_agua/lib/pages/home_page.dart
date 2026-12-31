@@ -87,16 +87,28 @@ class _HomePageState extends State<HomePage> {
     await _storage.salvarHistorico(_historico);
   }
 
-  Future<void> _alterarMeta() async {
+   Future<void> _alterarMeta() async {
+    final formKey = GlobalKey<FormState>();
     var texto = '$_meta';
+
     final novaMeta = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Meta diária (ml)'),
-        content: TextFormField(
-          initialValue: texto,
-          keyboardType: TextInputType.number,
-          onChanged: (valor) => texto = valor,
+        content: Form(
+          key: formKey,
+          child: TextFormField(
+            initialValue: texto,
+            keyboardType: TextInputType.number,
+            onChanged: (valor) => texto = valor,
+            validator: (valor) {
+              final meta = int.tryParse(valor ?? '');
+              if (meta == null || meta <= 0) {
+                return 'Digite um número maior que zero';
+              }
+              return null;
+            },
+          ),
         ),
         actions: [
           TextButton(
@@ -104,14 +116,18 @@ class _HomePageState extends State<HomePage> {
             child: const Text('Cancelar'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, int.tryParse(texto)),
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                Navigator.pop(context, int.parse(texto));
+              }
+            },
             child: const Text('Salvar'),
           ),
         ],
       ),
     );
 
-    if (!mounted || novaMeta == null || novaMeta <= 0) return;
+    if (!mounted || novaMeta == null) return;
     setState(() => _meta = novaMeta);
     await _storage.salvarMeta(novaMeta);
   }

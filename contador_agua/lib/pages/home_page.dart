@@ -63,9 +63,28 @@ class _HomePageState extends State<HomePage> {
     _storage.salvarHistorico(_historico);
   }
 
-  void _zerar() {
+    Future<void> _zerar() async {
+    final confirmou = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Zerar o dia?'),
+        content: const Text('Os registros de hoje serão apagados.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Apagar'),
+          ),
+        ],
+      ),
+    );
+
+    if (!mounted || confirmou != true) return;
     setState(() => _historico.remove(_hoje));
-    _storage.salvarHistorico(_historico);
+    await _storage.salvarHistorico(_historico);
   }
 
   Future<void> _alterarMeta() async {

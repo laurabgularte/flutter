@@ -39,4 +39,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0 ml'), findsOneWidget);
   });
+    testWidgets('avisa quando a meta é inválida', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Alterar meta'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField), '0');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Digite um número maior que zero'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField), '2500');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Meta: 2500 ml'), findsOneWidget);
+  });
 }

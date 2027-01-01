@@ -53,10 +53,19 @@ class _ImcPageState extends State<ImcPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CampoNumero(rotulo: 'Peso (kg)', controller: _peso),
+                            CampoNumero(
+                rotulo: 'Peso (kg)',
+                controller: _peso,
+                minimo: 2,
+                maximo: 500,
+              ),
               const SizedBox(height: 16),
-              CampoNumero(rotulo: 'Altura (cm)', controller: _altura),
-              const SizedBox(height: 24),
+              CampoNumero(
+                rotulo: 'Altura (cm)',
+                controller: _altura,
+                minimo: 50,
+                maximo: 250,
+              ),
               FilledButton(onPressed: _calcular, child: const Text('Calcular')),
               TextButton(onPressed: _limpar, child: const Text('Limpar')),
               if (imc != null) ...[

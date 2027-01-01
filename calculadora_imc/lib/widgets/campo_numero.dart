@@ -3,10 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../models/imc.dart';
 
 class CampoNumero extends StatelessWidget {
-  const CampoNumero({super.key, required this.rotulo, required this.controller});
+  const CampoNumero({
+    super.key,
+    required this.rotulo,
+    required this.controller,
+    required this.minimo,
+    required this.maximo,
+  });
 
   final String rotulo;
   final TextEditingController controller;
+  final int minimo;
+  final int maximo;
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +27,8 @@ class CampoNumero extends StatelessWidget {
       ),
       validator: (valor) {
         final numero = lerNumero(valor);
-        if (numero == null || numero <= 0) {
-          return 'Digite um número maior que zero';
+        if (numero == null || numero < minimo || numero > maximo) {
+          return 'Digite um valor entre $minimo e $maximo';
         }
         return null;
       },

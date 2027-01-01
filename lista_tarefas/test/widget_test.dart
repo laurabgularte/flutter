@@ -18,4 +18,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nenhuma tarefa ainda.'), findsOneWidget);
   });
+    testWidgets('desfaz a exclusão', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'Estudar Flutter');
+    await tester.tap(find.byTooltip('Adicionar'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Excluir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Desfazer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Estudar Flutter'), findsOneWidget);
+  });
 }

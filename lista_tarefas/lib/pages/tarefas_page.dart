@@ -50,6 +50,32 @@ class _TarefasPageState extends State<TarefasPage> {
     _campo.clear();
   }
 
+  void _excluir(int indice) {
+    final tarefa = _tarefas[indice];
+    _atualizar(() => _tarefas.removeAt(indice));
+
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: const Text('Tarefa excluída'),
+        persist: false,
+        action: SnackBarAction(
+          label: 'Desfazer',
+          onPressed: () {
+            if (!mounted) return;
+            _atualizar(
+              () => _tarefas.insert(
+                indice.clamp(0, _tarefas.length),
+                tarefa,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_carregando) {
@@ -88,8 +114,7 @@ class _TarefasPageState extends State<TarefasPage> {
                         onAlternar: () => _atualizar(
                           () => tarefa.concluida = !tarefa.concluida,
                         ),
-                        onExcluir: () =>
-                            _atualizar(() => _tarefas.removeAt(i)),
+                        onExcluir: () => _excluir(i),
                       );
                     },
                   ),
